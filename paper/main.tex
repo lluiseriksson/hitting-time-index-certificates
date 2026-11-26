@@ -14,7 +14,7 @@
   urlcolor=blue!60!black
 }
 
-\title{\textbf{Formal Certification of Hitting Time Index Bounds, the Sharp Degree Threshold, and Lollipop Counterexamples}}
+\title{\textbf{Arithmetic-Step and Exact-Rational Finite-Witness Certification for Hitting Time Index Bounds, the Degree Threshold, and Lollipop Counterexamples}}
 \author{Lluis Eriksson\\
 \small Independent Researcher \quad $\cdot$ \quad \texttt{HT-INDEX-CERT-1.0}\\
 \small \url{https://github.com/lluiseriksson/hitting-time-index-certificates}}
@@ -24,7 +24,7 @@
 \maketitle
 
 \begin{abstract}
-We present a machine-checked formal verification and zero-float exact rational certificate suite (\texttt{HT-INDEX-CERT-1.0}) auditing the main theorems, sharp threshold, conjecture proof, and conjecture disproof of Palacios, Tamura, Wiberg, and Petojevi\'{c} (\texttt{arXiv:2611.34295v1}, Nov.\ 2026) on the hitting time index $\mathrm{HT}(G) = \sum_{1 \le i < j \le n} \max(E_i T_j, E_j T_i)$ of simple connected graphs. Our artifact combines an 18-theorem constructive Lean~4.35.0 kernel (\texttt{0 sorry}, \texttt{0} custom axioms, \texttt{0 Classical.choice}, \texttt{0} warnings), an AST-audited zero-float Python verifier over $\mathbb{Z}$ and $\mathbb{Q}$ solving exact rational hitting-time linear systems, 16 canonical JSON certificates (\texttt{C01}--\texttt{C16}), and 39 unit and forgery-rejection tests. We certify Propositions~1--8, including the unique minimality of $K_n$, the $K_4$-plus-two-pendants non-comparability witness ($262/3 > 82$), the sharp $\delta = \lfloor n/2 \rfloor$ cubic-to-quartic threshold separating $K_{m,m}$ from $2K_m+e$, the minimal disproof $\mathrm{HT}(P_6)=223 < 224=\mathrm{HT}(L(6,4))$, the exact Table~1 rational lollipop witnesses through $n=10$, and the constructive quintic $\Omega(n^5)$ lower bound on $L(4k,2k)$.
+We present a machine-checked arithmetic kernel and zero-float exact rational finite-witness certificate suite (\texttt{HT-INDEX-CERT-1.0}) auditing key algebraic steps and concrete graph witnesses from Palacios, Tamura, Wiberg, and Petojevi\'{c} (\texttt{arXiv:2611.34295v1}, Nov.\ 2026) on the hitting time index $\mathrm{HT}(G) = \sum_{1 \le i < j \le n} \max(E_i T_j, E_j T_i)$ of simple connected graphs. Our artifact combines an 18-theorem constructive Lean~4.35.0 arithmetic kernel (\texttt{0 sorry}, \texttt{0} custom axioms, \texttt{0 Classical.choice}, \texttt{0} warnings), an AST-audited zero-float Python verifier over $\mathbb{Z}$ and $\mathbb{Q}$ solving exact rational hitting-time linear systems, 16 canonical JSON certificates (\texttt{C01}--\texttt{C16}) covering 15 finite benchmark graphs plus one asymptotic closed-form point, and 39 unit and forgery-rejection tests. Strictly distinguishing Lean's decoupled natural-number arithmetic/monotonicity lemmas from finite-instance rational linear-system audits, we confirm the $K_6$ minimality equality, the $K_4$-plus-two-pendants non-comparability witness ($262/3 > 82$), finite threshold witnesses separating $K_{5,5}$ from $2K_r+e$ ($r \in \{5,7\}$), the minimal disproof $\mathrm{HT}(P_6)=223 < 224=\mathrm{HT}(L(6,4))$, the exact rational lollipop values of Table~1 of~\cite{palacios2026ht} through $n=10$, and the $L(4k,2k)$ quintic lower-bound formulas and finite solves.
 \end{abstract}
 
 \section{Introduction and Audited Scope}
@@ -45,7 +45,7 @@ This note delivers an independent, fully reproducible machine-audited verificati
 
 \section{Constructive Lean 4.35.0 Kernel}
 
-All 18 theorems in \texttt{lean/HittingTimeIndexCert.lean} compile under Lean~4.35.0 with zero warnings and depend exclusively on at most \texttt{propext} and \texttt{Quot.sound} (zero \texttt{Classical.choice}, zero \texttt{sorry}). Table~\ref{tab:lean} records the exact quantified Lean statements and their role in~\cite{palacios2026ht}. Note honestly that Lean certifies the algebraic, monotonic, and rational-witness steps of Propositions~1--8 and Section~3, while the finite-graph Markov linear systems and exact rational resistance evaluations are independently certified by the zero-float Python verifier in Section~\ref{sec:modes}.
+All 18 theorems in \texttt{lean/HittingTimeIndexCert.lean} compile under Lean~4.35.0 with zero warnings and depend exclusively on at most \texttt{propext} and \texttt{Quot.sound} (zero \texttt{Classical.choice}, zero \texttt{sorry}). Table~\ref{tab:lean} records the exact quantified Lean statements and their algebraic role in~\cite{palacios2026ht}. We emphasize the exact scope boundary: Lean formalizes decoupled $\mathbb{N}$-arithmetic identities, monotonicity steps, and exact integer comparisons (for example, Theorems~3, 10, and~11 take $2m \le n(n-1)$, $R \le 3n-1$, and $n^2 \le 8R$ as explicit numerical hypotheses without defining graphs, Markov chains, or effective resistance inside Lean), while the finite-graph hitting-time linear systems and resistance evaluations are independently audited over $\mathbb{Q}$ on 15 finite witness graphs by the zero-float Python verifier in Section~\ref{sec:modes}.
 
 \begin{table*}[t]
 \centering
@@ -73,7 +73,7 @@ All 18 theorems in \texttt{lean/HittingTimeIndexCert.lean} compile under Lean~4.
 15 & \texttt{lollipop\_eb\_tc\_exact} & $\forall k \ge 1,\; (4k^3+2k^2) - 3k^2 = 4k^3 - k^2$ ($E_b T_c$) \\
 16 & \texttt{lollipop\_ea\_tc\_cubic\_lower} & $\forall k \ge 1,\; 3k^3 \le (4k^3 - k^2) + (2k - 1)$ ($E_a T_c$) \\
 17 & \texttt{lollipop\_quintic\_lower\_bound} & $\forall k \ge 1,\; 3k^4(2k-1) \le ((4k^3-k^2)+(2k-1))(2k-1)k$ ($\Omega(n^5)$) \\
-18 & \texttt{table1\_exact\_rational\_witnesses} & Exact checks for $933/2, 4354/5, 7632/5$, and $2531.6 < 7595/3 < 2531.7$ \\
+18 & \texttt{table1\_exact\_rational\_witnesses} & Exact checks for Table~1 of~\cite{palacios2026ht}: $933/2, 4354/5, 7632/5$, $2531.6 < 7595/3 < 2531.7$ \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -102,29 +102,29 @@ Independently solves both $L(n, k)$ and $P_n$ over $\mathbb{Q}$ to certify the m
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{figures/fig1_p6_disproof_lollipops.png}
-  \caption{Exact rational hitting time index of optimal lollipops $L(n, k^*)$ versus paths $P_n$ and complete graphs $K_n$ for $n=5$--$10$, confirming the first crossover at $n=6$ ($224 > 223$) and exact Table~1 values up to $\mathrm{HT}(L(10,6)) = 7595/3$.}
+  \caption{Exact rational hitting time index of optimal lollipops $L(n, k^*)$ versus paths $P_n$ and complete graphs $K_n$ for $n=5$--$10$, confirming the first crossover at $n=6$ ($224 > 223$) and exact values from Table~1 of~\cite{palacios2026ht} up to $\mathrm{HT}(L(10,6)) = 7595/3$.}
   \label{fig:p6}
 \end{figure}
 
 \paragraph{Mode 3 (\texttt{lollipop\_quintic\_scaling}, \texttt{C10}--\texttt{C13}).}
-For the family $L(4k, 2k)$ ($n = 4k$, $2k$-clique joined at contact vertex $b$ to a path of $2k$ edges with midpoint $c$ at distance $k$ from $b$ and non-contact clique vertex $a$), verifies the closed-form Section~3 hitting times
+For the family $L(4k, 2k)$ ($n = 4k$, $2k$-clique joined at contact vertex $b$ to a path of $2k$ edges with midpoint $c$ at distance $k$ from $b$ and non-contact clique vertex $a$), checks the closed-form Section~3 hitting times
 \begin{equation}
   E_c T_b = 3k^2,\quad E_b T_c = 4k^3 - k^2,\quad E_a T_c = 4k^3 - k^2 + 2k - 1,
 \end{equation}
-yielding the quintic lower bound $\mathrm{HT}(L(4k,2k)) \ge \mathrm{LB}_5(k) := E_a T_c \cdot (2k-1) \cdot k = \Omega(n^5)$. For $k \in \{2, 3, 4\}$ ($n = 8, 12, 16$, \texttt{C10}--\texttt{C12}), the verifier also solves the full $n$-vertex rational linear system and confirms exact equality on $(E_c T_b, E_b T_c, E_a T_c)$, clique symmetry $E_{a_i} T_c = E_a T_c$ across all $2k-1$ non-contact clique vertices, and $E_{a_i} T_{c_j} \ge E_a T_c$ across all $(2k-1)k$ pairs with the far path half, together with $\mathrm{HT}(L(4k,2k)) \ge \mathrm{LB}_5(k)$ (Fig.~\ref{fig:quintic}). Certificate \texttt{C13} checks the asymptotic closed-form witness at $k=10$ ($n=40$, $\mathrm{LB}_5(10) = 744{,}610$).
+yielding the quintic lower bound $\mathrm{HT}(L(4k,2k)) \ge \mathrm{LB}_5(k) := E_a T_c \cdot (2k-1) \cdot k = \Omega(n^5)$. For $k \in \{2, 3, 4\}$ ($n = 8, 12, 16$, \texttt{C10}--\texttt{C12}), the verifier also solves the full $n$-vertex rational linear system and confirms exact equality on $(E_c T_b, E_b T_c, E_a T_c)$, clique symmetry $E_{a_i} T_c = E_a T_c$ across all $2k-1$ non-contact clique vertices, and $E_{a_i} T_{c_j} \ge E_a T_c$ across all $(2k-1)k$ pairs with the far path half, together with $\mathrm{HT}(L(4k,2k)) \ge \mathrm{LB}_5(k)$. Figure~\ref{fig:quintic} additionally plots the exact rational solve at the base point $k=1$ ($n=4$) alongside $k \in \{2,3,4\}$. Certificate \texttt{C13} checks the closed-form point at $k=10$ ($n=40$, $\mathrm{LB}_5(10) = 744{,}610$).
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{figures/fig3_quintic_lollipop_scaling.png}
-  \caption{Exact $\mathrm{HT}(L(4k,2k))$ versus the constructive quintic lower bound $\Omega(n^5)$ and exact $\mathrm{HT}(P_{4k})=\Theta(n^4)$ for $n \in \{4, 8, 12, 16\}$.}
+  \caption{Exact $\mathrm{HT}(L(4k,2k))$ versus the constructive quintic lower bound $\mathrm{LB}_5(k) = \Omega(n^5)$ and exact $\mathrm{HT}(P_{4k})=\Theta(n^4)$ for $k \in \{1,2,3,4\}$ ($n \in \{4, 8, 12, 16\}$; certificates \texttt{C10}--\texttt{C12} audit $k \in \{2,3,4\}$).}
   \label{fig:quintic}
 \end{figure}
 
 \paragraph{Mode 4 (\texttt{degree\_threshold\_prop8}, \texttt{C14}--\texttt{C16}).}
-Certifies the sharp Proposition~8 minimum-degree threshold at $\delta = \lfloor n/2 \rfloor$~\cite{palacios2026ht}:
+Audits finite witness graphs on both sides of the Proposition~8 minimum-degree threshold $\delta = \lfloor n/2 \rfloor$~\cite{palacios2026ht} (keeping $m = |E|$ throughout):
 \begin{itemize}
-  \item \emph{Above threshold ($\delta \ge \lfloor n/2 \rfloor$)}: $K_{5,5}$ ($n=10, \delta=5$, \texttt{C14}) satisfies $R(K_{5,5}) = 17 \le 3n - 1 = 29$ and $\mathrm{HT}(K_{5,5}) = 425 \le 2m(3n-1) = O(n^3)$.
-  \item \emph{Sharp sub-threshold ($\delta = \lfloor n/2 \rfloor - 1$)}: the two-clique bridge $2K_m + e$ (two disjoint $m$-cliques joined by a single bridge edge, $n = 2m$, $\delta = m - 1$, $4m = n(n-2) + 4 > n(n-2)$, strengthening the $(n/2-1)$-regular baseline of Lean Theorem~11) satisfies $R \ge n^2/8$ and $\mathrm{HT} \ge m n^2/8 = \Omega(n^4)$, verified exactly at $m=5$ ($n=10, R=49, \mathrm{HT}=5497/5$, \texttt{C15}) and $m=7$ ($n=14, R=85, \mathrm{HT}=26641/7$, \texttt{C16}); see Fig.~\ref{fig:prop8}.
+  \item \emph{Above threshold ($\delta \ge \lfloor n/2 \rfloor$)}: $K_{5,5}$ ($n=10, m=25, \delta=5$, \texttt{C14}) satisfies $R(K_{5,5}) = 17 \le 3n - 1 = 29$ and $\mathrm{HT}(K_{5,5}) = 425 \le 2m(3n-1)$.
+  \item \emph{Sharp sub-threshold ($\delta = \lfloor n/2 \rfloor - 1$)}: the two-clique bridge $2K_r + e$ (two disjoint $r$-cliques joined by a single bridge edge, $n = 2r$, $\delta = r - 1$, edge count $m = r(r-1)+1$ so $4m = n(n-2) + 4 > n(n-2)$, exceeding the $(n/2-1)$-regular baseline of Lean Theorem~11) satisfies $R \ge n^2/8$ and $\mathrm{HT} \ge m n^2/8$, verified exactly at $r=5$ ($n=10, m=21, R=49, \mathrm{HT}=5497/5$, \texttt{C15}) and $r=7$ ($n=14, m=43, R=85, \mathrm{HT}=26641/7$, \texttt{C16}); see Fig.~\ref{fig:prop8}.
 \end{itemize}
 
 \begin{figure}[t]
@@ -170,14 +170,14 @@ C16 & Mode 4 & $2K_7+e$ ($\delta=6$) & $R=85 \ge 49/2$, $\mathrm{HT}=26641/7$ \\
 
 \section{Reproducibility and Disclosure}
 
-All files are SHA-256 hashed in \texttt{MANIFEST.sha256} and archived at \url{https://github.com/lluiseriksson/hitting-time-index-certificates} (\texttt{v1.0.0}). Full independent reproduction requires only Lean~4.35.0 and Python~3.10+:
+All files are SHA-256 hashed in \texttt{MANIFEST.sha256} and archived at \url{https://github.com/lluiseriksson/hitting-time-index-certificates} (\texttt{v1.0.1}). Full independent reproduction requires only Lean~4.35.0 and Python~3.10+:
 \begin{quote}\raggedright\footnotesize\ttfamily
 cd lean \&\& lake build \&\& cd ..\\
 python scripts/generate\_certificates.py\\
 python -m src.ht\_index\_verifier certificates/\\
 pytest -q
 \end{quote}
-\noindent\textbf{AI-Assisted Formalization Disclosure.} This verification artifact was authored by Lluis Eriksson using Google Antigravity for Lean~4 proof engineering, zero-float Python verification scripting, test design, and manuscript preparation. Every mathematical claim rests solely on the machine-checked Lean~4.35.0 kernel and exact rational verifier.
+\noindent\textbf{AI-Assisted Formalization Disclosure.} This verification artifact was authored by Lluis Eriksson using Google Antigravity for Lean~4 proof engineering, zero-float Python verification scripting, test design, and manuscript preparation. Every verified claim in this note is strictly scoped to the 18 Lean~4.35.0 arithmetic theorems and the 16 exact-rational JSON certificates (\texttt{C01}--\texttt{C16}).
 
 \begin{thebibliography}{1}
 \bibitem{palacios2026ht}
