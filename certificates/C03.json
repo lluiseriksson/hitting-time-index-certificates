@@ -1,0 +1,26 @@
+{
+  "schema": "HT-INDEX-CERT-1.0",
+  "id": "C03",
+  "mode": "exact_graph_ht_and_bounds",
+  "description": "Cycle C_8 verifying regular-graph Proposition 4 and Proposition 6 bounds",
+  "graph": {
+    "kind": "cycle",
+    "n": 8
+  },
+  "claimed_ht": [
+    336,
+    1
+  ],
+  "claimed_kirchhoff": [
+    42,
+    1
+  ],
+  "claimed_prop3_lb": [
+    216,
+    1
+  ],
+  "claimed_prop4_lb": [
+    112,
+    1
+  ]
+}

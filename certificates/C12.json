@@ -1,0 +1,12 @@
+{
+  "schema": "HT-INDEX-CERT-1.0",
+  "id": "C12",
+  "mode": "lollipop_quintic_scaling",
+  "description": "Quintic lollipop L(16,8) (k=4) with exact linear-system solve",
+  "quarter_k": 4,
+  "claimed_EcTb": 48,
+  "claimed_EbTc": 240,
+  "claimed_EaTc": 247,
+  "claimed_quintic_lb": 6916,
+  "verify_exact_graph_solve": true
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "HT-INDEX-CERT-1.0",
+  "id": "C05",
+  "mode": "p6_disproof_and_lollipops",
+  "description": "Minimal counterexample n=6: HT(P_6)=223 < 224=HT(L(6,4))",
+  "n": 6,
+  "clique_k": 4,
+  "claimed_ht_lollipop": [
+    224,
+    1
+  ],
+  "claimed_ht_path": [
+    223,
+    1
+  ],
+  "lollipop_exceeds_path": true
+}

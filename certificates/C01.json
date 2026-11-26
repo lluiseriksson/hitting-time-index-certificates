@@ -1,0 +1,26 @@
+{
+  "schema": "HT-INDEX-CERT-1.0",
+  "id": "C01",
+  "mode": "exact_graph_ht_and_bounds",
+  "description": "Complete graph K_6 attaining Proposition 3 unique minimum HT(K_6)=75",
+  "graph": {
+    "kind": "complete",
+    "n": 6
+  },
+  "claimed_ht": [
+    75,
+    1
+  ],
+  "claimed_kirchhoff": [
+    5,
+    1
+  ],
+  "claimed_prop3_lb": [
+    75,
+    1
+  ],
+  "claimed_prop4_lb": [
+    45,
+    1
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schema": "HT-INDEX-CERT-1.0",
+  "id": "C13",
+  "mode": "lollipop_quintic_scaling",
+  "description": "Asymptotic quintic lollipop L(40,20) (k=10) closed-form witness",
+  "quarter_k": 10,
+  "claimed_EcTb": 300,
+  "claimed_EbTc": 3900,
+  "claimed_EaTc": 3919,
+  "claimed_quintic_lb": 744610,
+  "verify_exact_graph_solve": false
+}

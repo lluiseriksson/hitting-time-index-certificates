@@ -1,0 +1,26 @@
+{
+  "schema": "HT-INDEX-CERT-1.0",
+  "id": "C02",
+  "mode": "exact_graph_ht_and_bounds",
+  "description": "Path tree P_6 verifying Proposition 1 W_2(T) improvement over Harary bound",
+  "graph": {
+    "kind": "path",
+    "n": 6
+  },
+  "claimed_ht": [
+    223,
+    1
+  ],
+  "claimed_kirchhoff": [
+    35,
+    1
+  ],
+  "claimed_prop3_lb": [
+    85,
+    1
+  ],
+  "claimed_prop4_lb": [
+    60,
+    1
+  ]
+}

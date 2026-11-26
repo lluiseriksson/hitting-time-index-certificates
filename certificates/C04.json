@@ -1,0 +1,25 @@
+{
+  "schema": "HT-INDEX-CERT-1.0",
+  "id": "C04",
+  "mode": "exact_graph_ht_and_bounds",
+  "description": "K_4 with two pendant vertices: Proposition 4 (262/3) strictly beats Proposition 3 (82)",
+  "graph": {
+    "kind": "k4_two_pendants"
+  },
+  "claimed_ht": [
+    188,
+    1
+  ],
+  "claimed_kirchhoff": [
+    33,
+    2
+  ],
+  "claimed_prop3_lb": [
+    82,
+    1
+  ],
+  "claimed_prop4_lb": [
+    262,
+    3
+  ]
+}

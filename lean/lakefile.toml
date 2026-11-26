@@ -1,0 +1,5 @@
+name = "HittingTimeIndexCert"
+defaultTargets = ["HittingTimeIndexCert"]
+
+[[lean_lib]]
+name = "HittingTimeIndexCert"

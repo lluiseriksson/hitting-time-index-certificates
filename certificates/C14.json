@@ -1,0 +1,20 @@
+{
+  "schema": "HT-INDEX-CERT-1.0",
+  "id": "C14",
+  "mode": "degree_threshold_prop8",
+  "description": "Complete bipartite K_{5,5} (n=10, delta=5=n/2): cubic regime R(G)<=3n-1",
+  "graph": {
+    "kind": "complete_bipartite",
+    "a": 5,
+    "b": 5
+  },
+  "regime": "above_threshold_cubic",
+  "claimed_kirchhoff": [
+    17,
+    1
+  ],
+  "claimed_ht": [
+    425,
+    1
+  ]
+}

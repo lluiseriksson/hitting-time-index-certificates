@@ -1,0 +1,17 @@
+{
+  "schema": "HT-INDEX-CERT-1.0",
+  "id": "C06",
+  "mode": "p6_disproof_and_lollipops",
+  "description": "Table 1 exact lollipop witness n=7: HT(L(7,4))=933/2 vs HT(P_7)",
+  "n": 7,
+  "clique_k": 4,
+  "claimed_ht_lollipop": [
+    933,
+    2
+  ],
+  "claimed_ht_path": [
+    428,
+    1
+  ],
+  "lollipop_exceeds_path": true
+}

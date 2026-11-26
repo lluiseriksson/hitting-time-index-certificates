@@ -1,0 +1,19 @@
+{
+  "schema": "HT-INDEX-CERT-1.0",
+  "id": "C16",
+  "mode": "degree_threshold_prop8",
+  "description": "Two-clique bridge 2K_7+e (n=14, delta=6=n/2-1): quartic regime R(G)>=n^2/8",
+  "graph": {
+    "kind": "two_clique_bridge",
+    "m": 7
+  },
+  "regime": "below_threshold_quartic",
+  "claimed_kirchhoff": [
+    85,
+    1
+  ],
+  "claimed_ht": [
+    26641,
+    7
+  ]
+}
